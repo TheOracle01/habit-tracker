@@ -25,6 +25,8 @@ export default function HabitSheet({ habit, onClose }) {
   const [days, setDays] = useState(habit?.days ?? [0, 1, 2, 3, 4, 5, 6])
   const [confirmDelete, setConfirmDelete] = useState(false)
   const drag = useDragControls()
+  // a habit's own emoji may not be in the list (e.g. 🇩🇪 from the examples), so show it first
+  const [emojiChoices] = useState(() => (EMOJIS.includes(emoji) ? EMOJIS : [emoji, ...EMOJIS.slice(0, -1)]))
 
   const valid = name.trim().length > 0 && days.length > 0
 
@@ -102,7 +104,7 @@ export default function HabitSheet({ habit, onClose }) {
         <fieldset className="field">
           <legend className="field-label">Icon</legend>
           <div className="emoji-grid">
-            {EMOJIS.map((e) => (
+            {emojiChoices.map((e) => (
               <button type="button" key={e} className="emoji-opt" aria-pressed={emoji === e} onClick={() => setEmoji(e)}>
                 {emoji === e && <motion.span layoutId="emoji-sel" className="emoji-sel" transition={{ type: 'spring', stiffness: 500, damping: 34 }} />}
                 <span>{e}</span>
