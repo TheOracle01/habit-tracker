@@ -1,0 +1,74 @@
+/* Kept design tokens: colours, type, spacing, radius, motion.
+   Light is a warm paper tone; dark is a deep ink brown. */
+
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  --bg: #f6f1e9;
+  --bg-elev: #fffdf8;
+  --bg-sunk: #ede6da;
+  --ink: #1d1a16;
+  --ink-2: #5e574d;
+  --ink-3: #9a9184;
+  --line: #e2d9cb;
+  --accent: #e8572a;
+  --accent-ink: #ffffff;
+  --accent-soft: #fbe2d7;
+  --good: #3f9b6e;
+  --shadow: 0 1px 2px rgba(60, 40, 20, .06), 0 8px 24px -8px rgba(60, 40, 20, .14);
+  --shadow-lg: 0 24px 60px -20px rgba(60, 40, 20, .35);
+
+  /* habit colours (each has a strong and soft tone) */
+  --h-tomato: #e8572a;   --h-tomato-soft: #fbe2d7;
+  --h-sun: #e9a320;      --h-sun-soft: #fbedcd;
+  --h-moss: #4f9a5c;     --h-moss-soft: #dcefd9;
+  --h-sea: #2f8fb0;      --h-sea-soft: #d5ecf4;
+  --h-plum: #8b5cc7;     --h-plum-soft: #e9defa;
+  --h-rose: #d6517d;     --h-rose-soft: #f8dbe5;
+
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px;
+  --radius-s: 10px; --radius-m: 16px; --radius-l: 24px; --radius-xl: 32px;
+
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --tabbar-h: 72px;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #14120f;
+    --bg-elev: #1e1b17;
+    --bg-sunk: #0e0c0a;
+    --ink: #f3ece1;
+    --ink-2: #b5ab9c;
+    --ink-3: #7a7165;
+    --line: #2e2a24;
+    --accent: #ff7043;
+    --accent-soft: #3a2219;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -8px rgba(0, 0, 0, .5);
+    --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, .7);
+    --h-tomato-soft: #3a2219; --h-sun-soft: #382c12; --h-moss-soft: #1d3020;
+    --h-sea-soft: #142c35; --h-plum-soft: #2a1f3b; --h-rose-soft: #3a1c27;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #14120f;
+  --bg-elev: #1e1b17;
+  --bg-sunk: #0e0c0a;
+  --ink: #f3ece1;
+  --ink-2: #b5ab9c;
+  --ink-3: #7a7165;
+  --line: #2e2a24;
+  --accent: #ff7043;
+  --accent-soft: #3a2219;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -8px rgba(0, 0, 0, .5);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, .7);
+  --h-tomato-soft: #3a2219; --h-sun-soft: #382c12; --h-moss-soft: #1d3020;
+  --h-sea-soft: #142c35; --h-plum-soft: #2a1f3b; --h-rose-soft: #3a1c27;
+  color-scheme: dark;
+}
