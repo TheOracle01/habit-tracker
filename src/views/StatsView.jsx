@@ -50,7 +50,7 @@ export default function StatsView({ onAdd }) {
         <StatTile index={3} label="All check-ins" value={totalCheckIns(checks)} hint={`Across ${habits.length} habits`} />
       </div>
 
-      <h3 className="section-title"><span>Activity</span><span>18 weeks</span></h3>
+      <h3 className="section-title"><span>Activity</span><span>Recent weeks</span></h3>
       <section className="card chart-card"><Heatmap /></section>
 
       <h3 className="section-title"><span>Weekly completion</span><span>%</span></h3>

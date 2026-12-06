@@ -1,10 +1,25 @@
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useHabits } from '../state/HabitsContext.jsx'
 import { heatmap } from '../lib/stats.js'
 
 // GitHub-style grid: each square is one day, darker = more habits done.
 // Columns are weeks; they pop in one after another from left to right.
-export default function Heatmap({ weeks = 18 }) {
+// More weeks fit on wide screens, so squares stay a sensible size.
+function useWeeks() {
+  const query = '(min-width: 720px)'
+  const [wide, setWide] = useState(() => window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const onChange = () => setWide(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  return wide ? 26 : 18
+}
+
+export default function Heatmap() {
+  const weeks = useWeeks()
   const { habits, checks } = useHabits()
   const cols = heatmap(habits, checks, weeks)
 
