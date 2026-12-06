@@ -1,0 +1,28 @@
+
+ RUN  v2.1.8 /Users/ayomideanimashaun/Documents/habit-tracker
+
+ ✓ src/lib/stats.test.js > dates > round-trips a date key
+ ✓ src/lib/stats.test.js > dates > adds days across a month end
+ ✓ src/lib/stats.test.js > dates > starts weeks on Monday
+ ✓ src/lib/stats.test.js > currentStreak > counts consecutive done days including today
+ ✓ src/lib/stats.test.js > currentStreak > stays alive if today is not done yet
+ ✓ src/lib/stats.test.js > currentStreak > breaks on a missed scheduled day
+ ✓ src/lib/stats.test.js > currentStreak > skips days the habit is not scheduled
+ ✓ src/lib/stats.test.js > currentStreak > is 0 with no check-ins
+ ✓ src/lib/stats.test.js > currentStreak > never counts days before the habit was created
+ ✓ src/lib/stats.test.js > bestStreak > finds the longest run in the past
+ ✓ src/lib/stats.test.js > completionRate > is done scheduled days / scheduled days
+ ✓ src/lib/stats.test.js > completionRate > is 0 when nothing was scheduled
+ ✓ src/lib/stats.test.js > dayProgress, heatmap and weeklyRates > counts done habits for a day
+ ✓ src/lib/stats.test.js > dayProgress, heatmap and weeklyRates > builds a weeks x 7 grid with future days empty
+ ✓ src/lib/stats.test.js > dayProgress, heatmap and weeklyRates > returns one rate per week, oldest first
+ ✓ src/lib/stats.test.js > scheduleText > names common schedules
+ ✓ src/lib/stats.test.js > router > reads views from the hash
+ ✓ src/lib/stats.test.js > reducer > adds, toggles and removes a habit
+ ✓ src/lib/stats.test.js > reducer > keeps the theme on reset
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  11:39:13
+   Duration  393ms (transform 34ms, setup 0ms, collect 45ms, tests 5ms, environment 0ms, prepare 76ms)
+
