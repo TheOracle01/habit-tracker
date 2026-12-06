@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { HabitsProvider } from './state/HabitsContext.jsx'
 import { useHashRoute } from './state/useHashRoute.js'
 import TabBar from './components/TabBar.jsx'
+import HabitSheet from './components/HabitSheet.jsx'
 import TodayView from './views/TodayView.jsx'
 import StatsView from './views/StatsView.jsx'
 import HabitView from './views/HabitView.jsx'
@@ -22,6 +23,7 @@ function Shell() {
 
   const openAdd = () => setSheet({})
   const openEdit = (habit) => setSheet({ habit })
+  const closeSheet = useCallback(() => setSheet(null), [])
 
   return (
     <div className="app">
@@ -41,7 +43,9 @@ function Shell() {
         </motion.main>
       </AnimatePresence>
       <TabBar view={route.view} onAdd={openAdd} />
-      {sheet && null /* add/edit sheet comes in stage 3 */}
+      <AnimatePresence>
+        {sheet && <HabitSheet key="sheet" habit={sheet.habit} onClose={closeSheet} />}
+      </AnimatePresence>
     </div>
   )
 }

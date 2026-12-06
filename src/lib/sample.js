@@ -2,7 +2,7 @@
 // what the app looks like when it's full. Uses a seeded random number
 // generator so the history is the same every time.
 
-import { addDays, toKey } from './dates.js'
+import { addDays, startOfDay, toKey } from './dates.js'
 
 const EXAMPLES = [
   { name: 'Drink 2L of water', emoji: '💧', color: 'sea', days: [0, 1, 2, 3, 4, 5, 6], rate: 0.88 },
@@ -19,7 +19,8 @@ function seeded(seed) {
   }
 }
 
-export function makeSample(today = new Date()) {
+export function makeSample(now = new Date()) {
+  const today = startOfDay(now) // history stops at midnight, today starts empty
   const rand = seeded(42)
   const habits = []
   const checks = {}
