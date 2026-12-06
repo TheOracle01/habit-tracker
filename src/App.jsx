@@ -1,25 +1,58 @@
-// Stage 1: app shell with design tokens applied.
-export default function App() {
-  const swatches = ['tomato', 'sun', 'moss', 'sea', 'plum', 'rose']
+import { useState } from 'react'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
+import { HabitsProvider } from './state/HabitsContext.jsx'
+import { useHashRoute } from './state/useHashRoute.js'
+import TabBar from './components/TabBar.jsx'
+import TodayView from './views/TodayView.jsx'
+import StatsView from './views/StatsView.jsx'
+import HabitView from './views/HabitView.jsx'
+import './styles/app.css'
+
+// Page transition: views fade and slide. Habit detail comes in from the right,
+// the main tabs rise up from below.
+const pageMotion = {
+  initial: (view) => (view === 'habit' ? { opacity: 0, x: 40 } : { opacity: 0, y: 14 }),
+  animate: { opacity: 1, x: 0, y: 0, transition: { type: 'spring', stiffness: 260, damping: 30 } },
+  exit: (view) => (view === 'habit' ? { opacity: 0, x: 40, transition: { duration: 0.18 } } : { opacity: 0, y: -8, transition: { duration: 0.15 } }),
+}
+
+function Shell() {
+  const route = useHashRoute()
+  const [sheet, setSheet] = useState(null) // null | { habit?: object }
+
+  const openAdd = () => setSheet({})
+  const openEdit = (habit) => setSheet({ habit })
+
   return (
-    <main style={{ maxWidth: 520, margin: '0 auto', padding: '48px 20px' }}>
-      <p style={{ color: 'var(--ink-3)', textTransform: 'uppercase', letterSpacing: '.12em', fontSize: 12, fontWeight: 600 }}>
-        Kept · design tokens
-      </p>
-      <h1 style={{ fontSize: 44, lineHeight: 1.05, margin: '8px 0 12px' }}>
-        Habits, <em style={{ color: 'var(--accent)' }}>kept.</em>
-      </h1>
-      <p style={{ color: 'var(--ink-2)', margin: '0 0 32px' }}>
-        A calm habit tracker. Fraunces for headings, DM Sans for text, warm paper and ink colours.
-      </p>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
-        {swatches.map((s) => (
-          <div key={s} style={{ background: `var(--h-${s}-soft)`, borderRadius: 'var(--radius-m)', padding: 16 }}>
-            <div style={{ width: 28, height: 28, borderRadius: 99, background: `var(--h-${s})`, marginBottom: 10 }} />
-            <span style={{ fontSize: 14, fontWeight: 600, textTransform: 'capitalize' }}>{s}</span>
-          </div>
-        ))}
-      </div>
-    </main>
+    <div className="app">
+      <AnimatePresence mode="wait" custom={route.view}>
+        <motion.main
+          key={route.view + (route.id ?? '')}
+          className="page"
+          custom={route.view}
+          variants={pageMotion}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+        >
+          {route.view === 'today' && <TodayView onAdd={openAdd} />}
+          {route.view === 'stats' && <StatsView onAdd={openAdd} />}
+          {route.view === 'habit' && <HabitView id={route.id} onEdit={openEdit} />}
+        </motion.main>
+      </AnimatePresence>
+      <TabBar view={route.view} onAdd={openAdd} />
+      {sheet && null /* add/edit sheet comes in stage 3 */}
+    </div>
+  )
+}
+
+export default function App() {
+  return (
+    <HabitsProvider>
+      {/* respects the "reduce motion" setting on the user's device */}
+      <MotionConfig reducedMotion="user">
+        <Shell />
+      </MotionConfig>
+    </HabitsProvider>
   )
 }
